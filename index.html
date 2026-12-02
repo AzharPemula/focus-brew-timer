@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FocusBrew — Pomodoro Timer &amp; Daily Task Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-badge">☕</span>
+        <div>
+          <h1>FocusBrew</h1>
+          <p>Pomodoro Timer &amp; Task Tracker Sederhana</p>
+        </div>
+      </div>
+      <div class="stats-pill" title="Total sesi fokus selesai hari ini">
+        <span>Sesi Hari Ini:</span>
+        <strong id="sessionsCount">0</strong>
+      </div>
+    </header>
+
+    <section class="card timer-card">
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-btn active" data-mode="focus" data-minutes="25">Fokus (25m)</button>
+        <button class="mode-btn" data-mode="short" data-minutes="5">Istirahat Pendek (5m)</button>
+        <button class="mode-btn" data-mode="long" data-minutes="15">Istirahat Panjang (15m)</button>
+      </div>
+
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <p class="timer-status" id="timerStatus">Siap memulai sesi fokus</p>
+
+      <div class="timer-controls">
+        <button class="btn btn-primary" id="startPauseBtn">Mulai</button>
+        <button class="btn btn-secondary" id="resetBtn">Reset</button>
+      </div>
+    </section>
+
+    <section class="card tasks-card">
+      <div class="tasks-header">
+        <h2>Daftar Tugas Harian</h2>
+        <span id="taskCounter" class="task-counter">0 tugas</span>
+      </div>
+
+      <form id="taskForm" class="task-form">
+        <input
+          type="text"
+          id="taskInput"
+          placeholder="Tulis target tugas yang ingin diselesaikan..."
+          maxlength="80"
+          required
+        />
+        <button type="submit" class="btn btn-primary">Tambah</button>
+      </form>
+
+      <ul id="taskList" class="task-list"></ul>
+      <p id="emptyState" class="empty-state">Belum ada tugas. Tambahkan tugas pertamamu di atas!</p>
+    </section>
+
+    <footer class="app-footer">
+      <p>Dibuat oleh <a href="https://azharpemula.github.io/portofolio/" target="_blank" rel="noopener">Muhammad Azhar Firdaus</a></p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

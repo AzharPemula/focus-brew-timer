@@ -1,0 +1,290 @@
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --cream: #f3ece1;
+  --border: #e5dac9;
+  --espresso: #241b14;
+  --mocha: #5c4b3d;
+  --caramel: #bf6b35;
+  --caramel-dark: #a65726;
+  --olive: #43624e;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--espresso);
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--cream);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+}
+
+.brand h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.brand p {
+  font-size: 0.84rem;
+  color: var(--mocha);
+}
+
+.stats-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--mocha);
+}
+
+.stats-pill strong {
+  color: var(--caramel);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: 0 8px 24px rgba(36, 27, 20, 0.05);
+}
+
+.timer-card {
+  text-align: center;
+}
+
+.mode-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.mode-btn {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--mocha);
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-btn.active {
+  background: var(--espresso);
+  color: #fff;
+  border-color: var(--espresso);
+}
+
+.timer-display {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: clamp(3rem, 11vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--espresso);
+  margin-bottom: 0.35rem;
+}
+
+.timer-status {
+  font-size: 0.9rem;
+  color: var(--mocha);
+  margin-bottom: 1.4rem;
+}
+
+.timer-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 0.65rem 1.4rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--caramel);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--caramel-dark);
+}
+
+.btn-secondary {
+  background: var(--cream);
+  color: var(--espresso);
+  border: 1px solid var(--border);
+}
+
+.tasks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.tasks-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+}
+
+.task-counter {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--mocha);
+  background: var(--cream);
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.task-form {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.task-form input {
+  flex: 1;
+  padding: 0.65rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.task-form input:focus {
+  border-color: var(--caramel);
+}
+
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.task-left input[type="checkbox"] {
+  accent-color: var(--olive);
+  width: 17px;
+  height: 17px;
+  cursor: pointer;
+}
+
+.task-text {
+  font-size: 0.92rem;
+  word-break: break-word;
+}
+
+.task-item.done .task-text {
+  text-decoration: line-through;
+  color: var(--mocha);
+  opacity: 0.7;
+}
+
+.delete-btn {
+  border: none;
+  background: transparent;
+  color: #a34d3b;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0.25rem 0.45rem;
+}
+
+.empty-state {
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--mocha);
+  padding: 0.75rem 0;
+}
+
+.app-footer {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--mocha);
+  margin-top: 0.25rem;
+}
+
+.app-footer a {
+  color: var(--caramel);
+  text-decoration: none;
+  font-weight: 600;
+}
